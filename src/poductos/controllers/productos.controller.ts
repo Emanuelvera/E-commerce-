@@ -8,11 +8,16 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   Put,
   Query,
 } from '@nestjs/common';
-import { CreateProductDTO, UpdateProductDTO } from 'src/dtos/productos.dto';
-import { ProductosService } from 'src/services/productos.service';
+import {
+  CreateProductDTO,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  UpdateProductDTO,
+} from 'src/poductos/dtos/productos.dto';
+import { ProductosService } from '../services/productos.service';
 
 @Controller('productos')
 export class ProductosController {
@@ -20,8 +25,11 @@ export class ProductosController {
 
   @Get()
   getProducts(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('limit') limit = 100,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('offset') offset = 0,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('brand') brand = '',
   ) {
     return this.productsService.findAll();

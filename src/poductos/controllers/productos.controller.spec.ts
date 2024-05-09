@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { ProductosController } from './productos.controller';
+import { ProductosController } from '../operadores/controllers/productos.controller';
 
 describe('ProductosController', () => {
   let controller: ProductosController;

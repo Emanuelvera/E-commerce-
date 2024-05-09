@@ -1,25 +1,21 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
-import { FabricantesController } from './controllers/fabricantes.controller';
-import { ProductosController } from './controllers/productos.controller';
-import { PedidosController } from './controllers/pedidos.controller';
-import { OperadoresController } from './controllers/operadores.controller';
-import { CompradoresController } from './controllers/compradores.controller';
-import { CategoriasController } from './controllers/categorias.controller';
-import { ProductosService } from './services/productos.service';
 import { AppService } from './app.service';
+import { PoductosModule } from './poductos/poductos.module';
+import { OperadoresModule } from './operadores/operadores.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [],
-  controllers: [
-    AppController, 
-    FabricantesController, 
-    ProductosController, 
-    PedidosController, 
-    OperadoresController, 
-    CompradoresController, 
-    CategoriasController
+  imports: [
+    ConfigModule.forRoot({
+      envFilePath: environments[process.env.NODE_ENV] || '.env',
+      load: [config], //lee config.ts
+      isGlobal: true,
+    }),
+    PoductosModule,
+    OperadoresModule,
   ],
-  providers: [AppService, ProductosService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

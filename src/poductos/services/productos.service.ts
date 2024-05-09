@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Producto } from 'src/entities/producto.entity';
+import { Producto } from 'src/poductos/entities/producto.entity';
 
 @Injectable()
 export class ProductosService {
