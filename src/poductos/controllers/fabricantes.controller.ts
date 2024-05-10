@@ -1,5 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Fabricantes')
 @Controller('fabricantes')
 export class FabricantesController {
   @Get(':nombre/productos/:productId')

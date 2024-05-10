@@ -18,11 +18,14 @@ import {
   UpdateProductDTO,
 } from 'src/poductos/dtos/productos.dto';
 import { ProductosService } from '../services/productos.service';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Productos')
 @Controller('productos')
 export class ProductosController {
   constructor(private productsService: ProductosService) {}
 
+  @ApiOperation({ summary: 'Obtener lista de productos.' })
   @Get()
   getProducts(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -35,13 +38,15 @@ export class ProductosController {
     return this.productsService.findAll();
   }
 
+  @ApiOperation({ summary: 'Obtener un producto.' })
   @Get(':idProduct')
   @HttpCode(HttpStatus.ACCEPTED)
   getOne(@Param('idProduct', ParseIntPipe) idProduct: number) {
     return this.productsService.findOne(idProduct);
   }
 
-  @Post() // Decorador para insertar registros
+  @ApiOperation({ summary: 'Crear un producto nuevo' })
+  @Post()
   create(@Body() payload: CreateProductDTO) {
     //return {
     // message: 'Nuevo producto!',
@@ -63,6 +68,7 @@ export class ProductosController {
     return this.productsService.update(+idProduct, payload);
   }*/
 
+  @ApiOperation({ summary: 'Eliminar un producto.' })
   @Delete(':idProduct')
   delete(@Param('idProduct', ParseIntPipe) idProduct: number) {
     return this.productsService.remove(idProduct);

@@ -1,11 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { ProductosService } from 'src/poductos/services/productos.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Operador } from '../entities/operador.entity';
 import { Pedido } from '../entities/pedido.entity';
+import { ProductosService } from 'src/poductos/services/productos.service';
 
 @Injectable()
 export class OperadoresService {
-  operadores: Operador[] = [
+  private idCont = 1;
+  private operadores: Operador[] = [
     {
       id: 1,
       email: 'ema@ema.com',
@@ -14,14 +15,28 @@ export class OperadoresService {
     },
   ];
 
-  constructor(private productsService: ProductosService) {}
+  constructor(private readonly productsService: ProductosService) {}
 
   findAll() {
     return this.operadores;
   }
 
   findOne(id: number) {
-    return this.operadores.find((x) => x.id === id);
+    const operador = this.operadores.find((item) => item.id === id);
+    if (!operador) {
+      throw new NotFoundException(`El operador con id: #${id} no existe`);
+    }
+    return operador;
+  }
+
+  create(payload: any) {
+    this.idCont = this.idCont + 1;
+    const newOperator = {
+      id: this.idCont,
+      ...payload,
+    };
+    this.operadores.push(newOperator);
+    return newOperator;
   }
 
   getOrderByUser(id: number): Pedido {
@@ -29,7 +44,7 @@ export class OperadoresService {
     return {
       date: new Date(),
       operador,
-      products: this.productsService.findAll(),
+      products: this.productsService.findAll(), // Usa productosService en lugar de productsService
     };
   }
 }

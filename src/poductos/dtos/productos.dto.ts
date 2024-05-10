@@ -5,33 +5,38 @@ import {
   IsUrl,
   //isPositive,
 } from 'class-validator';
-import { OmitType, PartialType } from '@nestjs/mapped-types';
+import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 
 export class CreateProductDTO {
+  @ApiProperty({ description: 'Nombre del producto' })
   @IsString()
   @IsNotEmpty()
   readonly nombre: string;
 
+  @ApiProperty({ description: 'Descripcion del producto' })
   @IsString()
   @IsNotEmpty()
   readonly descripcion: string;
 
+  @ApiProperty({ description: 'Precio del producto' })
   @IsNumber()
   @IsNotEmpty()
   //@isPositive()
   readonly precio: number;
 
+  @ApiProperty({ description: 'Stock del producto' })
   @IsNumber()
   @IsNotEmpty()
   //@isPositive()
   readonly stock: number;
 
+  @ApiProperty({ description: 'Origen del producto' })
   @IsString()
   @IsNotEmpty()
   readonly origen: string;
 
+  @ApiProperty({ description: 'Imagen del producto' })
   @IsUrl()
-  @IsNotEmpty()
   readonly imagen: string;
 }
 

@@ -1,21 +1,25 @@
-import { OmitType, PartialType } from '@nestjs/mapped-types';
+import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class CreateOperadorDTO {
+  @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
   readonly id: number;
 
+  @ApiProperty()
   @IsString()
   @IsNotEmpty()
   @IsEmail()
   readonly email: string;
 
+  @ApiProperty()
   @IsString()
   @IsNotEmpty()
   //@isPositive()
   readonly password: string;
 
+  @ApiProperty()
   @IsString()
   @IsNotEmpty()
   //@isPositive()
