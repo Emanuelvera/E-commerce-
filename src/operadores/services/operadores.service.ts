@@ -2,9 +2,16 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Operador } from '../entities/operador.entity';
 import { Pedido } from '../entities/pedido.entity';
 import { ProductosService } from 'src/poductos/services/productos.service';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class OperadoresService {
+  constructor(
+    private productsService: ProductosService,
+    //@Inject('APIKEY') private apiKey: string,
+    private configService: ConfigService,
+  ) {}
+
   private idCont = 1;
   private operadores: Operador[] = [
     {
@@ -15,9 +22,10 @@ export class OperadoresService {
     },
   ];
 
-  constructor(private readonly productsService: ProductosService) {}
-
   findAll() {
+    const apiKey = this.configService.get('APIKEY');
+    const dbname = this.configService.get('DB_NAME');
+    console.log(apiKey, dbname);
     return this.operadores;
   }
 

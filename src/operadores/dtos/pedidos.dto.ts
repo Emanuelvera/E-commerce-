@@ -2,17 +2,17 @@ import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class CreatePedidosDTO {
-  @ApiProperty()
+  @ApiProperty({ description: 'Fecha del pedido' })
   @IsNumber()
   @IsNotEmpty()
   readonly date: number;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Nombre del Operador' })
   @IsString()
   @IsNotEmpty()
   readonly operador: string;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Nombre de los productos del pedido' })
   @IsString()
   @IsNotEmpty()
   //@isPositive()
