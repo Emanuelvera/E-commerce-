@@ -5,10 +5,12 @@ import { PoductosModule } from './poductos/poductos.module';
 import { OperadoresModule } from './operadores/operadores.module';
 import { lastValueFrom } from 'rxjs';
 import { HttpModule, HttpService } from '@nestjs/axios';
-
-//import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from './database/database.module';
 import { ConfigModule } from '@nestjs/config';
+import { environments } from 'src/enviroments';
+import config from 'src/config';
+
+import * as Joi from 'joi';
 
 const APIKEY = 'DEV-123';
 const APIKEYPROD = 'PROD-123';
@@ -16,8 +18,14 @@ const APIKEYPROD = 'PROD-123';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath: '.env',
+      envFilePath: environments[process.env.NODE_ENV] || '.env',
+      load: [config], // lee el archivo de tipado
       isGlobal: true,
+      validationSchema: Joi.object({
+        APIKEY: Joi.number().required(),
+        DB_NAME: Joi.string().required(),
+        DB_PORT: Joi.number().required(),
+      }),
     }),
     PoductosModule,
     OperadoresModule,
