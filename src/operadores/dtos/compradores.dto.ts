@@ -1,7 +1,7 @@
 import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
-export class CreateCompradoresDTO {
+export class CreateBuyerDTO {
   @ApiProperty({ description: 'Id del comprador' })
   @IsNumber()
   @IsNotEmpty()
@@ -25,6 +25,6 @@ export class CreateCompradoresDTO {
   readonly telefono: number;
 }
 
-export class UpdateCompradoresDTO extends PartialType(
-  OmitType(CreateCompradoresDTO, ['id']), // nombre es lo unico que no podemos modificar
+export class UpdateBuyerDTO extends PartialType(
+  OmitType(CreateBuyerDTO, ['id']), // nombre es lo unico que no podemos modificar
 ) {}

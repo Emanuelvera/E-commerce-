@@ -1,60 +1,49 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Fabricante } from '../entities/fabricante.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import {
+  CreateManufacturerDTO,
+  UpdateManufacturerDTO,
+} from '../dtos/fabricantes.dto';
+import { Manufacturer } from '../entities/fabricante.entity';
 
 @Injectable()
-export class FabricantesService {
-  private idCont = 1;
-  private fabricantes: Fabricante[] = [
-    {
-      id: 1,
-      nombre: 'Frabicante A',
-      direccion: 'Direccion del fabricante A',
-      email: 'fabricanteA@fabr.com',
-      imagen: 'http://asd.com',
-    },
-  ];
+export class ManufacturersService {
+  constructor(
+    @InjectRepository(Manufacturer)
+    private manufacturerRepo: Repository<Manufacturer>,
+  ) {}
 
   findAll() {
-    return this.fabricantes;
+    return this.manufacturerRepo.find();
   }
 
   findOne(id: number) {
-    const Manufacturer = this.fabricantes.find((item) => item.id === id);
+    const manufacturer = this.manufacturerRepo.findOne({ id });
     if (!Manufacturer) {
-      throw new NotFoundException(`El producto con id: #${id} no existe`);
+      throw new NotFoundException(`El Manufacturer con id: #${id} no existe`);
     }
-    return Manufacturer;
+    return manufacturer;
   }
 
-  create(payload: any) {
-    this.idCont = this.idCont + 1;
-    const newManufacturer = {
-      id: this.idCont,
-      ...payload,
-    };
-    this.fabricantes.push(newManufacturer);
-    return newManufacturer;
+  create(data: CreateManufacturerDTO) {
+    const newManufacturer = this.manufacturerRepo.create(data);
+    return this.manufacturerRepo.save(newManufacturer);
+
+    /*await this.productRepo.save(newProduct);
+    return 'Usuario creado exitosamente';*/
   }
 
-  /*update(id: number, payload: UpdateProductDTO) {
-    if (product) {
-      const index = this.productos.findIndex((item) => item.id === id);
-      this.productos[index] = {
-        ...product,
-        ...payload,
-      };
-      return this.productos[index];
-    }
-    return null;
-  }*/
+  async update(id: number, changes: UpdateManufacturerDTO) {
+    const manufacturer = await this.manufacturerRepo.findOne({ id });
+    this.manufacturerRepo.merge(manufacturer, changes);
+    return this.manufacturerRepo.save(manufacturer);
+
+    /*await this.productRepo.save(newProduct);
+    return 'Usuario modificado exitosamente';*/
+  }
 
   remove(id: number) {
-    const index = this.fabricantes.findIndex((item) => item.id === id);
-    if (index === -1) {
-      4;
-      throw new NotFoundException(`El fabricante #${id} no se encuentra`);
-    }
-    this.fabricantes.splice(index, 1);
-    return true;
+    return this.manufacturerRepo.delete(id);
   }
 }

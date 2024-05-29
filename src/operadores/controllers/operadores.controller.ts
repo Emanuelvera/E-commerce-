@@ -1,27 +1,26 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
   Param,
   ParseIntPipe,
   Post,
+  Put,
   Query,
 } from '@nestjs/common';
-import { OperadoresService } from '../services/operadores.service';
-import { CreateOperadorDTO } from '../dtos/operadores.dto';
-import { ApiTags } from '@nestjs/swagger';
+import { CreateOperatorDTO, UpdateOperatorDTO } from '../dtos/operadores.dto';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { OperatorsService } from '../services/operadores.service';
 
 @ApiTags('Operadores')
 @Controller('operadores')
-export class OperadoresController {
-  constructor(private operadoresService: OperadoresService) {}
+export class OpertorsController {
+  constructor(private operatorsService: OperatorsService) {}
 
-  /* @Get(':id/pedidos')
-  getOrders(@Param('id', ParseIntPipe) id: number) {
-    return this.operadoresService.getOrderByUser(id);
-  }*/
+  @ApiOperation({ summary: 'Obtener lista de operadores.' })
   @Get()
   getProducts(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -31,27 +30,40 @@ export class OperadoresController {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('brand') brand = '',
   ) {
-    return this.operadoresService.findAll();
+    return this.operatorsService.findAll();
   }
 
-  @Get(':idProduct')
+  @ApiOperation({ summary: 'Obtener un operador.' })
+  @Get(':idOperator')
   @HttpCode(HttpStatus.ACCEPTED)
-  getOne(@Param('idProduct', ParseIntPipe) idProduct: number) {
-    return this.operadoresService.findOne(idProduct);
+  getOne(@Param('idOperator', ParseIntPipe) idOperator: number) {
+    return this.operatorsService.findOne(idOperator);
   }
 
-  @Get('/Order/:idProduct')
+  /*  @Get('/Order/:idOperator')
   @HttpCode(HttpStatus.ACCEPTED)
-  getOrder(@Param('idProduct', ParseIntPipe) idProduct: number) {
-    return this.operadoresService.getOrderByUser(idProduct);
+  getOrder(@Param('idOperator', ParseIntPipe) idOperator: number) {
+    return this.operatorsService.getOrderByUser(idOperator);
+  }*/
+
+  @ApiOperation({ summary: 'Crear un producto operador' })
+  @Post()
+  create(@Body() payload: CreateOperatorDTO) {
+    return this.operatorsService.create(payload);
   }
 
-  @Post() // Decorador para insertar registros
-  create(@Body() payload: CreateOperadorDTO) {
-    //return {
-    // message: 'Nuevo producto!',
-    // payload,
-    //};
-    return this.operadoresService.create(payload);
+  @ApiOperation({ summary: 'Modificar un operador' })
+  @Put(':idOperator')
+  update(
+    @Param('idOperator') idOperator: string,
+    @Body() payload: UpdateOperatorDTO,
+  ) {
+    return this.operatorsService.update(+idOperator, payload);
+  }
+
+  @ApiOperation({ summary: 'Eliminar un operador.' })
+  @Delete(':idOperator')
+  delete(@Param('idOperator', ParseIntPipe) idOperator: number) {
+    return this.operatorsService.remove(idOperator);
   }
 }

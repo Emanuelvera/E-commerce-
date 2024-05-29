@@ -1,13 +1,19 @@
 import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
-export class CreateOperadorDTO {
+export class CreateOperatorDTO {
   @ApiProperty({ description: 'Id del Operador' })
   @IsNumber()
   @IsNotEmpty()
   readonly id: number;
 
-  @ApiProperty({ description: 'Email del operador' })
+  @ApiProperty({ description: 'Email del Operador' })
   @IsString()
   @IsNotEmpty()
   @IsEmail()
@@ -24,8 +30,13 @@ export class CreateOperadorDTO {
   @IsNotEmpty()
   //@isPositive()
   readonly role: string;
+
+  @IsOptional()
+  @IsNotEmpty()
+  @ApiProperty()
+  readonly buyerId: number;
 }
 
-export class UpdateProductDTO extends PartialType(
-  OmitType(CreateOperadorDTO, ['id']), // nombre es lo unico que no podemos modificar
+export class UpdateOperatorDTO extends PartialType(
+  OmitType(CreateOperatorDTO, ['id']), // nombre es lo unico que no podemos modificar
 ) {}

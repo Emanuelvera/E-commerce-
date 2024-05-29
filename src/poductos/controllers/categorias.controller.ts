@@ -11,15 +11,15 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CategoriasService } from '../services/categorias.service';
-import { CreateCategoriasDTO } from '../dtos/categorias.dto';
+import { CreateCategoryDTO } from '../dtos/categorias.dto';
+import { CategoriesService } from '../services/categorias.service';
 
 @ApiTags('Categorias')
 @Controller('categorias')
-export class CategoriasController {
-  constructor(private categoriasService: CategoriasService) {}
+export class CategoriesController {
+  constructor(private categoriesService: CategoriesService) {}
 
-  @ApiOperation({ summary: 'Obtener lista de productos.' })
+  @ApiOperation({ summary: 'Obtener lista de categorias.' })
   @Get()
   getProducts(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -29,29 +29,29 @@ export class CategoriasController {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('brand') brand = '',
   ) {
-    return this.categoriasService.findAll();
+    return this.categoriesService.findAll();
   }
 
-  @ApiOperation({ summary: 'Obtener un producto.' })
-  @Get(':idCategory')
+  @ApiOperation({ summary: 'Obtener una categoria.' })
+  @Get(':idNombre')
   @HttpCode(HttpStatus.ACCEPTED)
-  getOne(@Param('idCategory', ParseIntPipe) idCategory: number) {
-    return this.categoriasService.findOne(idCategory);
+  getOne(@Param('idNombre', ParseIntPipe) idNombre: string) {
+    return this.categoriesService.findOne(idNombre);
   }
 
   @ApiOperation({ summary: 'Crear una categoria nueva' })
   @Post()
-  create(@Body() payload: CreateCategoriasDTO) {
+  create(@Body() payload: CreateCategoryDTO) {
     //return {
     // message: 'Nuevo producto!',
     // payload,
     //};
-    return this.categoriasService.create(payload);
+    return this.categoriesService.create(payload);
   }
 
   @ApiOperation({ summary: 'Eliminar una categoria.' })
   @Delete(':idCategory')
   delete(@Param('idCategory', ParseIntPipe) idCategory: number) {
-    return this.categoriasService.remove(idCategory);
+    return this.categoriesService.remove(idCategory);
   }
 }

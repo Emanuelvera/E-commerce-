@@ -8,35 +8,39 @@ import {
 } from 'class-validator';
 import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 
-export class CreateFabricantesDTO {
-  @ApiProperty({ description: 'Id del fabricante' })
+export class CreateManufacturerDTO {
+  @ApiProperty({ description: 'Id del Manufacturer' })
   @IsNumber()
   @IsNotEmpty()
-  readonly id: string;
+  readonly id: number;
 
-  @ApiProperty({ description: 'Nombre del fabricante' })
+  @ApiProperty({ description: 'Nombre del Manufacturer' })
   @IsString()
   @IsNotEmpty()
   readonly nombre: string;
 
-  @ApiProperty({ description: 'Direccion del fabricante' })
+  @ApiProperty({ description: 'Direccion del Manufacturer' })
   @IsString()
   @IsNotEmpty()
   //@isPositive()
-  readonly direccion: number;
+  readonly direccion: string;
 
-  @ApiProperty({ description: 'Email del fabricante' })
+  @ApiProperty({ description: 'Email del Manufacturer' })
   @IsEmail()
   @IsNotEmpty()
   //@isPositive()
-  readonly email: number;
+  readonly email: string;
 
-  @ApiProperty({ description: 'Imagen del fabricante' })
+  @ApiProperty({ description: 'Imagen del Manufacturer' })
   @IsUrl()
   @IsNotEmpty()
   readonly imagen: string;
+
+  @ApiProperty({ description: 'Relacion con Productos' })
+  @IsNotEmpty()
+  readonly manufacturerId: number;
 }
 
-export class UpdateFabricantesDTO extends PartialType(
-  OmitType(CreateFabricantesDTO, ['nombre']), // nombre es lo unico que no podemos modificar
+export class UpdateManufacturerDTO extends PartialType(
+  OmitType(CreateManufacturerDTO, ['nombre']), // nombre es lo unico que no podemos modificar
 ) {}

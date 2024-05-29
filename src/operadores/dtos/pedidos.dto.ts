@@ -7,10 +7,10 @@ export class CreatePedidosDTO {
   @IsNotEmpty()
   readonly date: number;
 
-  @ApiProperty({ description: 'Nombre del Operador' })
+  @ApiProperty({ description: 'Nombre del Operator' })
   @IsString()
   @IsNotEmpty()
-  readonly operador: string;
+  readonly Operator: string;
 
   @ApiProperty({ description: 'Nombre de los productos del pedido' })
   @IsString()

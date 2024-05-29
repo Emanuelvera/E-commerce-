@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { PoductosModule } from './poductos/poductos.module';
+import { ProductsModule } from './poductos/productos.module';
 import { OperadoresModule } from './operadores/operadores.module';
 import { lastValueFrom } from 'rxjs';
 import { HttpModule, HttpService } from '@nestjs/axios';
@@ -11,12 +11,17 @@ import { environments } from 'src/enviroments';
 import config from 'src/config';
 
 import * as Joi from 'joi';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Product } from './poductos/entities/producto.entity';
+import { CategoriesService } from './poductos/services/categorias.service';
+import { Category } from './poductos/entities/categoria.entity';
 
 const APIKEY = 'DEV-123';
 const APIKEYPROD = 'PROD-123';
 
 @Module({
   imports: [
+    TypeOrmModule.forFeature([Product, Category]),
     ConfigModule.forRoot({
       envFilePath: environments[process.env.NODE_ENV] || '.env',
       load: [config], // lee el archivo de tipado
@@ -27,7 +32,7 @@ const APIKEYPROD = 'PROD-123';
         DB_PORT: Joi.number().required(),
       }),
     }),
-    PoductosModule,
+    ProductsModule,
     OperadoresModule,
     HttpModule,
     DatabaseModule,
@@ -48,6 +53,7 @@ const APIKEYPROD = 'PROD-123';
       },
       inject: [HttpService],
     },
+    CategoriesService,
   ],
 })
 export class AppModule {}

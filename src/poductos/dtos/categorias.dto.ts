@@ -6,11 +6,11 @@ import {
 } from 'class-validator';
 import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 
-export class CreateCategoriasDTO {
+export class CreateCategoryDTO {
   @ApiProperty({ description: 'Id de la categoria' })
   @IsNumber()
   @IsNotEmpty()
-  readonly id: string;
+  readonly id: number;
 
   @ApiProperty({ description: 'Nombre de la categoria' })
   @IsString()
@@ -18,6 +18,6 @@ export class CreateCategoriasDTO {
   readonly nombre: string;
 }
 
-export class UpdateCateoriasDTO extends PartialType(
-  OmitType(CreateCategoriasDTO, ['nombre']), // nombre es lo unico que no podemos modificar
+export class UpdateCategoryDTO extends PartialType(
+  OmitType(CreateCategoryDTO, ['nombre']), // nombre es lo unico que no podemos modificar
 ) {}

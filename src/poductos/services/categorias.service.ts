@@ -1,45 +1,45 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Categoria } from '../entities/categoria.entity';
+import { Category } from '../entities/categoria.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { CreateCategoryDTO, UpdateCategoryDTO } from '../dtos/categorias.dto';
 
 @Injectable()
-export class CategoriasService {
-  private idCont = 1;
-  private categorias: Categoria[] = [
-    {
-      id: 1,
-      nombre: 'Terror',
-    },
-  ];
+export class CategoriesService {
+  constructor(
+    @InjectRepository(Category) private categoryRepo: Repository<Category>,
+  ) {}
 
   findAll() {
-    return this.categorias;
+    return this.categoryRepo.find();
   }
 
-  findOne(id: number) {
-    const categories = this.categorias.find((item) => item.id === id);
-    if (!categories) {
-      throw new NotFoundException(`La categoria con id: #${id} no existe`);
+  findOne(nombre: string) {
+    const category = this.categoryRepo.findOne({ nombre });
+    if (!category) {
+      throw new NotFoundException(`La categoria con id: #${nombre} no existe`);
     }
-    return categories;
+    return category;
   }
 
-  create(payload: any) {
-    this.idCont = this.idCont + 1;
-    const newCategory = {
-      id: this.idCont,
-      ...payload,
-    };
-    this.categorias.push(newCategory);
-    return newCategory;
+  create(data: CreateCategoryDTO) {
+    const newCategory = this.categoryRepo.create(data);
+    return this.categoryRepo.save(newCategory);
+
+    /*await this.productRepo.save(newProduct);
+    return 'Usuario creado exitosamente';*/
+  }
+
+  async update(id: number, changes: UpdateCategoryDTO) {
+    const category = await this.categoryRepo.findOne({ id });
+    this.categoryRepo.merge(category, changes);
+    return this.categoryRepo.save(category);
+
+    /*await this.productRepo.save(newProduct);
+    return 'Usuario modificado exitosamente';*/
   }
 
   remove(id: number) {
-    const index = this.categorias.findIndex((item) => item.id === id);
-    if (index === -1) {
-      4;
-      throw new NotFoundException(`El producto #${id} no se encuentra`);
-    }
-    this.categorias.splice(index, 1);
-    return true;
+    return this.categoryRepo.delete(id);
   }
 }

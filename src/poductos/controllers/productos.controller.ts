@@ -17,13 +17,13 @@ import {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   UpdateProductDTO,
 } from 'src/poductos/dtos/productos.dto';
-import { ProductosService } from '../services/productos.service';
+import { ProductsService } from '../services/productos.service';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('Productos')
 @Controller('productos')
-export class ProductosController {
-  constructor(private productsService: ProductosService) {}
+export class ProductsController {
+  constructor(private productsService: ProductsService) {}
 
   @ApiOperation({ summary: 'Obtener lista de productos.' })
   @Get()
@@ -55,7 +55,8 @@ export class ProductosController {
     return this.productsService.create(payload);
   }
 
-  /*@Put(':idProduct')
+  @ApiOperation({ summary: 'Modificar un producto' })
+  @Put(':idProduct')
   update(
     @Param('idProduct') idProduct: string,
     @Body() payload: UpdateProductDTO,
@@ -66,7 +67,7 @@ export class ProductosController {
     // precio: payload.precio,
     //};
     return this.productsService.update(+idProduct, payload);
-  }*/
+  }
 
   @ApiOperation({ summary: 'Eliminar un producto.' })
   @Delete(':idProduct')

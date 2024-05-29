@@ -1,58 +1,66 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Operador } from '../entities/operador.entity';
-import { Pedido } from '../entities/pedido.entity';
-import { ProductosService } from 'src/poductos/services/productos.service';
-import { ConfigService } from '@nestjs/config';
+import { ProductsService } from 'src/poductos/services/productos.service';
+import { Operator } from '../entities/operador.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { CreateOperatorDTO, UpdateOperatorDTO } from '../dtos/operadores.dto';
+import { BuyersService } from './compradores.service';
+/*import { Order } from '../entities/pedido.entity';
+import { any, number } from 'joi';*/
 
 @Injectable()
-export class OperadoresService {
+export class OperatorsService {
   constructor(
-    private productsService: ProductosService,
-    //@Inject('APIKEY') private apiKey: string,
-    private configService: ConfigService,
+    private productsService: ProductsService,
+    @InjectRepository(Operator) private operatorRepo: Repository<Operator>,
+    private buyerService: BuyersService,
+    /*    @InjectRepository(Product) private productsRepo: Repository<Product>,
+     */
   ) {}
 
-  private idCont = 1;
-  private operadores: Operador[] = [
-    {
-      id: 1,
-      email: 'ema@ema.com',
-      password: '123456',
-      role: 'provider',
-    },
-  ];
-
   findAll() {
-    const apiKey = this.configService.get('APIKEY');
-    const dbname = this.configService.get('DB_NAME');
-    console.log(apiKey, dbname);
-    return this.operadores;
+    return this.operatorRepo.find({
+      relations: ['buyer'],
+    });
   }
 
-  findOne(id: number) {
-    const operador = this.operadores.find((item) => item.id === id);
-    if (!operador) {
+  async findOne(id: number) {
+    const operator = await this.operatorRepo.findOne(id, {
+      relations: ['buyer'],
+    });
+    if (!operator) {
       throw new NotFoundException(`El operador con id: #${id} no existe`);
     }
-    return operador;
+    return operator;
   }
 
-  create(payload: any) {
-    this.idCont = this.idCont + 1;
-    const newOperator = {
-      id: this.idCont,
-      ...payload,
-    };
-    this.operadores.push(newOperator);
-    return newOperator;
+  async create(data: CreateOperatorDTO) {
+    const newOperator = this.operatorRepo.create(data);
+    if (data.buyerId) {
+      const buyer = await this.buyerService.findOne(data.buyerId);
+      newOperator.buyer = buyer;
+    }
+    return this.operatorRepo.save(newOperator);
   }
 
-  getOrderByUser(id: number): Pedido {
-    const operador = this.findOne(id);
+  async update(id: number, changes: UpdateOperatorDTO) {
+    const operator = await this.findOne(id);
+    const updOperator = this.operatorRepo.merge(operator, changes);
+    return this.operatorRepo.save(updOperator);
+  }
+
+  /*  async getOrderByUser(id: number): Promise<Order> {
+    const operator = await this.operatorRepo.findOne(id);
     return {
-      date: new Date(),
-      operador,
-      products: this.productsService.findAll(), // Usa productosService en lugar de productsService
+      id: number,
+      createAt: new Date(),
+      updateAt: new Date(),
+      operator,
+      products: await this.productsService.findAll(), // Usa ProductsService en lugar de productsService
     };
+  }*/
+
+  remove(id: number) {
+    return this.operatorRepo.delete(id);
   }
 }

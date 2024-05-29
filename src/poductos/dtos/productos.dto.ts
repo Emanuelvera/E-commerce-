@@ -3,6 +3,7 @@ import {
   IsString,
   IsNumber,
   IsUrl,
+  IsPositive,
   //isPositive,
 } from 'class-validator';
 import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
@@ -38,6 +39,11 @@ export class CreateProductDTO {
   @ApiProperty({ description: 'Imagen del producto' })
   @IsUrl()
   readonly imagen: string;
+
+  @ApiProperty({ description: 'Relacion con Productos' })
+  @IsNotEmpty()
+  @IsPositive()
+  readonly manufacturerId: number;
 }
 
 export class UpdateProductDTO extends PartialType(
