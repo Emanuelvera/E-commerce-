@@ -3,13 +3,16 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateProductDTO, UpdateProductDTO } from '../dtos/productos.dto';
 import { Product } from '../entities/producto.entity';
-import { ManufacturersService } from './fabricantes.service';
+import { Manufacturer } from '../entities/fabricante.entity';
+import { Category } from '../entities/categoria.entity';
 
 @Injectable()
 export class ProductsService {
   constructor(
     @InjectRepository(Product) private productRepo: Repository<Product>,
-    private manufacturersService: ManufacturersService,
+    @InjectRepository(Manufacturer)
+    private manufacturerRepo: Repository<Manufacturer>,
+    @InjectRepository(Category) private categoryRepo: Repository<Category>,
   ) {}
 
   findAll() {
@@ -19,8 +22,8 @@ export class ProductsService {
   }
 
   async findOne(id: number) {
-    const product = this.productRepo.findOne(id, {
-      relations: ['manufacturer'],
+    const product = await this.productRepo.findOne(id, {
+      relations: ['manufacturer', 'categories'],
     });
     if (!product) {
       throw new NotFoundException(`El producto con id: #${id} no existe`);
@@ -31,10 +34,15 @@ export class ProductsService {
   async create(data: CreateProductDTO) {
     const newProduct = this.productRepo.create(data);
     if (data.manufacturerId) {
-      const manufacturer = await this.manufacturersService.findOne(
+      const manufacturer = await this.manufacturerRepo.findOne(
         data.manufacturerId,
       );
       newProduct.manufacturer = manufacturer;
+    }
+
+    if (data.categoriesIds) {
+      const categories = await this.categoryRepo.findByIds(data.categoriesIds);
+      newProduct.categories = categories;
     }
     return this.productRepo.save(newProduct);
 
@@ -45,7 +53,7 @@ export class ProductsService {
   async update(id: number, changes: UpdateProductDTO) {
     const product = await this.productRepo.findOne({ id });
     if (changes.manufacturerId) {
-      const manufacturer = await this.manufacturersService.findOne(
+      const manufacturer = await this.manufacturerRepo.findOne(
         changes.manufacturerId,
       );
       product.manufacturer = manufacturer;

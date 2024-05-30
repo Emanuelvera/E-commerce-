@@ -2,11 +2,13 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  ManyToMany,
   ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Manufacturer } from './fabricante.entity';
+import { Category } from './categoria.entity';
 
 @Entity()
 export class Product {
@@ -45,4 +47,7 @@ export class Product {
 
   @ManyToOne(() => Manufacturer, (manufacturer) => manufacturer.products)
   manufacturer: Manufacturer;
+
+  @ManyToMany(() => Category, (category) => category.products)
+  categories: Category[];
 }

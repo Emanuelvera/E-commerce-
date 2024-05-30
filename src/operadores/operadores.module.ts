@@ -11,20 +11,34 @@ import { Operator } from './entities/operador.entity';
 import { Buyer } from './entities/comprador.entity';
 import { Order } from './entities/pedido.entity';
 import { Product } from 'src/poductos/entities/producto.entity';
-import { ManufacturersService } from 'src/poductos/services/fabricantes.service';
 import { Manufacturer } from 'src/poductos/entities/fabricante.entity';
+import { CategoriesService } from 'src/poductos/services/categorias.service';
+import { CategoriesController } from 'src/poductos/controllers/categorias.controller';
+import { Category } from 'src/poductos/entities/categoria.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Operator, Buyer, Order, Product, Manufacturer]),
+    TypeOrmModule.forFeature([
+      Operator,
+      Buyer,
+      Order,
+      Product,
+      Manufacturer,
+      Category,
+    ]),
   ],
-  controllers: [OpertorsController, BuyersController, PedidosController],
+  controllers: [
+    OpertorsController,
+    BuyersController,
+    PedidosController,
+    CategoriesController,
+  ],
   providers: [
     OperatorsService,
     BuyersService,
     OrdersService,
     ProductsService,
-    ManufacturersService,
+    CategoriesService,
   ],
   exports: [OperatorsService],
 })

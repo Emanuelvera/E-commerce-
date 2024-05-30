@@ -15,11 +15,13 @@ export class ManufacturersService {
   ) {}
 
   findAll() {
-    return this.manufacturerRepo.find();
+    return this.manufacturerRepo.find({
+      relations: ['products'],
+    });
   }
 
-  findOne(id: number) {
-    const manufacturer = this.manufacturerRepo.findOne({ id });
+  async findOne(id: number) {
+    const manufacturer = await this.manufacturerRepo.findOne(id);
     if (!Manufacturer) {
       throw new NotFoundException(`El Manufacturer con id: #${id} no existe`);
     }

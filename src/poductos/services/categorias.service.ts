@@ -3,21 +3,25 @@ import { Category } from '../entities/categoria.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateCategoryDTO, UpdateCategoryDTO } from '../dtos/categorias.dto';
+import { Product } from '../entities/producto.entity';
 
 @Injectable()
 export class CategoriesService {
   constructor(
     @InjectRepository(Category) private categoryRepo: Repository<Category>,
+    @InjectRepository(Product) private productRepo: Repository<Product>,
   ) {}
 
   findAll() {
     return this.categoryRepo.find();
   }
 
-  findOne(nombre: string) {
-    const category = this.categoryRepo.findOne({ nombre });
+  async findOne(id: number) {
+    const category = this.categoryRepo.findOne(id, {
+      relations: ['products'],
+    });
     if (!category) {
-      throw new NotFoundException(`La categoria con id: #${nombre} no existe`);
+      throw new NotFoundException(`La categoria con id: #${id} no existe`);
     }
     return category;
   }
@@ -31,7 +35,7 @@ export class CategoriesService {
   }
 
   async update(id: number, changes: UpdateCategoryDTO) {
-    const category = await this.categoryRepo.findOne({ id });
+    const category = await this.findOne(id);
     this.categoryRepo.merge(category, changes);
     return this.categoryRepo.save(category);
 

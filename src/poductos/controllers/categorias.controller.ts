@@ -33,10 +33,10 @@ export class CategoriesController {
   }
 
   @ApiOperation({ summary: 'Obtener una categoria.' })
-  @Get(':idNombre')
+  @Get(':idCategory')
   @HttpCode(HttpStatus.ACCEPTED)
-  getOne(@Param('idNombre', ParseIntPipe) idNombre: string) {
-    return this.categoriesService.findOne(idNombre);
+  getOne(@Param('idCategory', ParseIntPipe) idCategory: number) {
+    return this.categoriesService.findOne(idCategory);
   }
 
   @ApiOperation({ summary: 'Crear una categoria nueva' })
