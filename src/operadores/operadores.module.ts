@@ -1,20 +1,36 @@
 import { Module } from '@nestjs/common';
-import { CompradoresController } from './controllers/compradores.controller';
-import { OperadoresController } from './controllers/operadores.controller';
-import { PedidosController } from './controllers/pedidos.controller';
-import { CompradoresService } from './services/compradores.service';
-import { PedidosService } from './services/pedidos.service';
-import { OperadoresService } from './services/operadores.service';
-import { ProductosService } from 'src/poductos/services/productos.service';
+import { OperatorsController } from './controllers/operators.controller';
+import { BuyersService } from './services/buyers.service';
+import { OperatorsService } from './services/operators.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Buyer, BuyerSchema } from './entities/buyer.entity';
+import { BuyersController } from './controllers/buyers.controller';
+import { ProductModule } from 'src/poductos/products.module';
+import { OrdersService } from './services/orders.service';
+import { OrdersController } from './controllers/orders.controller';
+import { Operator, OperatorSchema } from './entities/operator.entity';
+import { Order, OrderSchema } from './entities/order.entity';
 
 @Module({
-  controllers: [OperadoresController, CompradoresController, PedidosController],
-  providers: [
-    OperadoresService,
-    CompradoresService,
-    PedidosService,
-    ProductosService,
+  imports: [
+    ProductModule,
+    MongooseModule.forFeature([
+      {
+        name: Buyer.name,
+        schema: BuyerSchema,
+      },
+      {
+        name: Operator.name,
+        schema: OperatorSchema,
+      },
+      {
+        name: Order.name,
+        schema: OrderSchema,
+      },
+    ]),
   ],
-  exports: [OperadoresService],
+  controllers: [OperatorsController, BuyersController, OrdersController],
+  providers: [OperatorsService, BuyersService, OrdersService],
+  exports: [OperatorsService],
 })
 export class OperadoresModule {}

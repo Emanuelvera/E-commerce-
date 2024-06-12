@@ -3,7 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 
 @ApiTags('Fabricantes')
 @Controller('fabricantes')
-export class FabricantesController {
+export class ManufacturersController {
   @Get(':nombre/productos/:productId')
   getCategory(
     @Param('productId') productId: string,

@@ -1,11 +1,11 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CategoriasService } from '../services/categorias.service';
+import { CategoriesService } from '../services/categories.service';
 
 @ApiTags('Categorias')
 @Controller('categorias')
-export class CategoriasController {
-  constructor(private categoriasService: CategoriasService) {}
+export class CategoriesController {
+  constructor(private categoriesService: CategoriesService) {}
 
   @ApiOperation({ summary: 'Obtener lista de productos.' })
   @Get()
@@ -17,6 +17,6 @@ export class CategoriasController {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     @Query('brand') brand = '',
   ) {
-    return this.categoriasService.findAll();
+    return this.categoriesService.findAll();
   }
 }

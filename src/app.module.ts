@@ -1,12 +1,25 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { PoductosModule } from './poductos/poductos.module';
 import { OperadoresModule } from './operadores/operadores.module';
-//import { ConfigModule } from '@nestjs/config';
+import { DatabaseModule } from './Database/database.module';
+import config from './config';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { ProductModule } from './poductos/products.module';
 
 @Module({
-  imports: [PoductosModule, OperadoresModule],
+  imports: [
+    ConfigModule.forRoot({
+      envFilePath: '.env',
+      isGlobal: true,
+      load: [config],
+    }),
+    ProductModule,
+    OperadoresModule,
+    DatabaseModule,
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
