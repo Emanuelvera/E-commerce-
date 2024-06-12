@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { OperatorsService } from './operadores.service';
+import { OperatorsService } from './operators.service';
 
-describe('OperatorsService', () => {
+describe('OperadoresService', () => {
   let service: OperatorsService;
 
   beforeEach(async () => {

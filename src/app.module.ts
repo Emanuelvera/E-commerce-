@@ -1,41 +1,24 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ProductsModule } from './poductos/productos.module';
 import { OperadoresModule } from './operadores/operadores.module';
-import { lastValueFrom } from 'rxjs';
-import { HttpModule, HttpService } from '@nestjs/axios';
-import { DatabaseModule } from './database/database.module';
+import { DatabaseModule } from './Database/database.module';
+import config from './config';
 import { ConfigModule } from '@nestjs/config';
-import { environments } from 'src/enviroments';
-import config from 'src/config';
-
-import * as Joi from 'joi';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { Product } from './poductos/entities/producto.entity';
-import { CategoriesService } from './poductos/services/categorias.service';
-import { Category } from './poductos/entities/categoria.entity';
-
-const APIKEY = 'DEV-123';
-const APIKEYPROD = 'PROD-123';
+import { AuthModule } from './auth/auth.module';
+import { ProductModule } from './poductos/products.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Product, Category]),
     ConfigModule.forRoot({
-      envFilePath: environments[process.env.NODE_ENV] || '.env',
-      load: [config], // lee el archivo de tipado
+      envFilePath: '.env',
       isGlobal: true,
-      validationSchema: Joi.object({
-        APIKEY: Joi.number().required(),
-        DB_NAME: Joi.string().required(),
-        DB_PORT: Joi.number().required(),
-      }),
+      load: [config],
     }),
-    ProductsModule,
+    ProductModule,
     OperadoresModule,
-    HttpModule,
     DatabaseModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [

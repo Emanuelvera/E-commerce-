@@ -40,3 +40,4 @@ export class Manufacturer {
   @OneToMany(() => Product, (product) => product.manufacturer)
   products: Product[];
 }
+

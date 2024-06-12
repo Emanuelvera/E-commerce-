@@ -21,3 +21,4 @@ export class CreateCategoryDTO {
 export class UpdateCategoryDTO extends PartialType(
   OmitType(CreateCategoryDTO, ['nombre']), // nombre es lo unico que no podemos modificar
 ) {}
+

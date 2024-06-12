@@ -11,8 +11,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CreateCategoryDTO } from '../dtos/categorias.dto';
-import { CategoriesService } from '../services/categorias.service';
+import { CategoriesService } from '../services/categories.service';
 
 @ApiTags('Categorias')
 @Controller('categorias')
@@ -30,28 +29,5 @@ export class CategoriesController {
     @Query('brand') brand = '',
   ) {
     return this.categoriesService.findAll();
-  }
-
-  @ApiOperation({ summary: 'Obtener una categoria.' })
-  @Get(':idCategory')
-  @HttpCode(HttpStatus.ACCEPTED)
-  getOne(@Param('idCategory', ParseIntPipe) idCategory: number) {
-    return this.categoriesService.findOne(idCategory);
-  }
-
-  @ApiOperation({ summary: 'Crear una categoria nueva' })
-  @Post()
-  create(@Body() payload: CreateCategoryDTO) {
-    //return {
-    // message: 'Nuevo producto!',
-    // payload,
-    //};
-    return this.categoriesService.create(payload);
-  }
-
-  @ApiOperation({ summary: 'Eliminar una categoria.' })
-  @Delete(':idCategory')
-  delete(@Param('idCategory', ParseIntPipe) idCategory: number) {
-    return this.categoriesService.remove(idCategory);
   }
 }

@@ -22,3 +22,4 @@ export class CreatePedidosDTO {
 export class UpdatePedidosDTO extends PartialType(
   OmitType(CreatePedidosDTO, []), // nombre es lo unico que no podemos modificar
 ) {}
+

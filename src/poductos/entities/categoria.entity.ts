@@ -33,3 +33,4 @@ export class Category {
   @JoinTable() //Solo iene que esa en un lado de la relacion
   products: Product[];
 }
+

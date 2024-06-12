@@ -67,3 +67,4 @@ export class OpertorsController {
     return this.operatorsService.remove(idOperator);
   }
 }
+

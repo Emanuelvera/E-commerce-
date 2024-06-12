@@ -53,3 +53,4 @@ export class BuyersController {
     return this.buyersService.remove(idComprador);
   }
 }
+

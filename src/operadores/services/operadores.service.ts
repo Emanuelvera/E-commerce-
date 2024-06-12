@@ -64,3 +64,4 @@ export class OperatorsService {
     return this.operatorRepo.delete(id);
   }
 }
+

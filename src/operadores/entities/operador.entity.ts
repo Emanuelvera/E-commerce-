@@ -41,3 +41,4 @@ export class Operator {
   @JoinColumn()
   buyer: Buyer;
 }
+

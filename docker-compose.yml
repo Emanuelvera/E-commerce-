@@ -1,26 +1,11 @@
 services:
-  postgres:
-    image: postgres:latest
+  my-mongo:
+    image: mongo:5.0
     environment:
-      - POSTGRES_DB=my_db
-      - POSTGRES_USER=root
-      - POSTGRES_PASSWORD=123456
+      - MONGO_INITDB_DATABASE=nestjs_mongo
+      - MONGO_INITDB_ROOT_USERNAME=mongo
+      - MONGO_INITDB_ROOT_PASSWORD=secreta123
     ports:
-      - '5432:5432'
+      - '27017:27017'
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data
-  pgadmin:
-    image: dpage/pgadmin4
-    environment:
-      - PGADMIN_DEFAULT_EMAIL=root@admin.com
-      - PGADMIN_DEFAULT_PASSWORD=root
-    ports:
-      - "5050:80"
-
-#docker-compose up -d
-#docker-compose down
-#npm run migrations:generate -- inicio
-#npm run typeorm -- migrations:run
-
-
-
+      - ./mongo_data:/data/db

@@ -40,3 +40,4 @@ export class CreateOperatorDTO {
 export class UpdateOperatorDTO extends PartialType(
   OmitType(CreateOperatorDTO, ['id']), // nombre es lo unico que no podemos modificar
 ) {}
+

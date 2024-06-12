@@ -55,3 +55,4 @@ export class CreateProductDTO {
 export class UpdateProductDTO extends PartialType(
   OmitType(CreateProductDTO, ['nombre']), // nombre es lo unico que no podemos modificar
 ) {}
+

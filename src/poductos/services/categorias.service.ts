@@ -47,3 +47,4 @@ export class CategoriesService {
     return this.categoryRepo.delete(id);
   }
 }
+

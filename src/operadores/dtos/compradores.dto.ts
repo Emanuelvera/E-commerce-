@@ -28,3 +28,4 @@ export class CreateBuyerDTO {
 export class UpdateBuyerDTO extends PartialType(
   OmitType(CreateBuyerDTO, ['id']), // nombre es lo unico que no podemos modificar
 ) {}
+

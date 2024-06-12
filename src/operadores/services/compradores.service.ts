@@ -38,3 +38,4 @@ export class BuyersService {
     return this.buyerRepo.delete(id);
   }
 }
+

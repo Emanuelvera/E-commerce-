@@ -69,3 +69,4 @@ export class ProductsService {
     return this.productRepo.delete(id);
   }
 }
+

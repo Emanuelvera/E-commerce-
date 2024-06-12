@@ -51,3 +51,4 @@ export class Product {
   @ManyToMany(() => Category, (category) => category.products)
   categories: Category[];
 }
+
