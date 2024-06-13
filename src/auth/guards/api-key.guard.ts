@@ -10,6 +10,7 @@ import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import config from 'src/config';
 import { Request } from 'express';
+import { IS_PUBLIC_KEY } from '../decorators/nombre.decorator';
 
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
@@ -19,15 +20,16 @@ export class ApiKeyGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const isPublic = this.reflector.get('isPublic', context.getHandler());
-    //const isPublic = this.reflector.get(IS_PUBLIC_KEY, context.getHandler());
+    //const isPublic = this.reflector.get('isPublic', context.getHandler());
+    const isPublic = this.reflector.get(IS_PUBLIC_KEY, context.getHandler());
     if (isPublic) {
       return true;
     }
 
     const request = context.switchToHttp().getRequest<Request>();
     const authHeader = request.header('Auth');
-    const isAuth = authHeader === '1234';
+    /*const isAuth = authHeader === '1234';*/
+    const isAuth = authHeader === this.configService.apiKey;
     if (!isAuth) {
       throw new UnauthorizedException('No esta autorizado');
     }
