@@ -18,4 +18,8 @@ export class AppService {
   getHello(): string {
     return 'Hello World!';
   }
+
+  getGuardOn(): string {
+    return 'Guards On!';
+  }
 }
