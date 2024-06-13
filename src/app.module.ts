@@ -26,20 +26,6 @@ import { DatabaseModule } from './Database/database.module';
   controllers: [AppController],
   providers: [
     AppService,
-    {
-      provide: 'APIKEY',
-      useValue: process.env.NODE_ENV === 'prod' ? APIKEYPROD : APIKEY,
-    },
-    {
-      provide: 'TAREA_ASINC',
-      useFactory: async (http: HttpService) => {
-        const req = http.get('http://jsonplaceholder.typicode.com/posts');
-        const tarea = await lastValueFrom(req);
-        return tarea.data;
-      },
-      inject: [HttpService],
-    },
-    CategoriesService,
   ],
 })
 export class AppModule {}
