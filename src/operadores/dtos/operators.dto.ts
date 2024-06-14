@@ -19,5 +19,9 @@ export class CreateOperatorsDTO {
 }
 
 export class UpdateOperatorsDTO extends PartialType(
-  OmitType(CreateOperatorsDTO, ['email']), // email es lo unico que no podemos modificar
+  OmitType(CreateOperatorsDTO, ['password']), // email es lo unico que no podemos modificar
+) {}
+
+export class OperatorsResponseDTO extends PartialType(
+  OmitType(CreateOperatorsDTO, ['password']), // email es lo unico que no podemos modificar
 ) {}

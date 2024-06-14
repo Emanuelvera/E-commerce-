@@ -5,11 +5,8 @@ import { OperadoresModule } from './operadores/operadores.module';
 import config from './config';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
-import { ProductModule } from './poductos/products.module';
-import { HttpService } from '@nestjs/axios';
-import { CategoriesService } from './poductos/services/categories.service';
-import { lastValueFrom } from 'rxjs';
 import { DatabaseModule } from './Database/database.module';
+import { ProductModule } from './poductos/products.module';
 
 @Module({
   imports: [
@@ -24,8 +21,6 @@ import { DatabaseModule } from './Database/database.module';
     AuthModule,
   ],
   controllers: [AppController],
-  providers: [
-    AppService,
-  ],
+  providers: [AppService],
 })
 export class AppModule {}

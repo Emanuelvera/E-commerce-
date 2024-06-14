@@ -28,7 +28,7 @@ export class ApiKeyGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest<Request>();
     const authHeader = request.header('Auth');
-/*    const isAuth = authHeader === '1234';*/    
+    /*    const isAuth = authHeader === '1234';*/
     const isAuth = authHeader === this.configService.apiKey;
 
     if (!isAuth) {

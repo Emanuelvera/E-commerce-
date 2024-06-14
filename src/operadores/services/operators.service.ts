@@ -2,7 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Operator } from '../entities/operator.entity';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { CreateOperatorsDTO, UpdateOperatorsDTO } from '../dtos/operators.dto';
+import {
+  CreateOperatorsDTO,
+  OperatorsResponseDTO,
+  UpdateOperatorsDTO,
+} from '../dtos/operators.dto';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class OperatorsService {
@@ -22,9 +27,22 @@ export class OperatorsService {
     return operator;
   }
 
-  create(data: CreateOperatorsDTO) {
-    const newOperator = new this.operatorModel(data);
-    return newOperator.save();
+  async findByEmail(email: string): Promise<Operator> {
+    const operator = await this.operatorModel.findOne({ email }).exec();
+    if (!operator) {
+      throw new NotFoundException(`Operador con email: ${email} no encontrado`);
+    }
+    return operator;
+  }
+
+  async create(data: CreateOperatorsDTO): Promise<OperatorsResponseDTO> {
+    const newModel = new this.operatorModel(data);
+    const hashPassword = await bcrypt.hash(newModel.password, 10);
+    newModel.password = hashPassword;
+    const model = await newModel.save();
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...rta } = model.toJSON();
+    return rta as OperatorsResponseDTO;
   }
 
   update(id: string, changes: UpdateOperatorsDTO) {
